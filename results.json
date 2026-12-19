@@ -1,0 +1,20 @@
+{
+    "Logistic Regression": {
+        "accuracy": 0.9855498721227621,
+        "precision": 0.9811100746268657,
+        "recall": 0.9924510497758905,
+        "f1_score": 0.9867479770141903
+    },
+    "Multinomial Naive Bayes": {
+        "accuracy": 0.9493606138107417,
+        "precision": 0.9311195871662553,
+        "recall": 0.9790044821891956,
+        "f1_score": 0.9544618215271389
+    },
+    "Passive Aggressive": {
+        "accuracy": 0.9947570332480818,
+        "precision": 0.9929544387036168,
+        "recall": 0.9974050483604624,
+        "f1_score": 0.995174767565023
+    }
+}
