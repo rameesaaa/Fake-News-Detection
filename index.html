@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fake News Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Fake News Detection</h1>
+
+        <p class="subtitle">
+            Machine Learning Based News Classification System
+        </p>
+
+        <form method="POST">
+
+            <label for="news_text">
+                Enter News Text
+            </label>
+
+            <textarea
+                id="news_text"
+                name="news_text"
+                placeholder="Paste the news article or news text here..."
+                required>{{ request.form.get('news_text', '') }}</textarea>
+
+            <button type="submit">
+                Check News
+            </button>
+
+        </form>
+
+
+        {% if error %}
+
+        <div class="error">
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        {% if prediction %}
+
+        <div class="result">
+
+            <h2>Prediction Result</h2>
+
+           <div class="prediction
+    {% if 'REAL' in prediction|upper %}
+        real-news
+    {% elif 'FAKE' in prediction|upper %}
+        fake-news
+    {% endif %}
+">
+
+    {% if 'REAL' in prediction|upper %}
+        ✓ {{ prediction }}
+    {% elif 'FAKE' in prediction|upper %}
+        ⚠ {{ prediction }}
+    {% else %}
+        {{ prediction }}
+    {% endif %}
+
+</div>
+
+            {% if confidence %}
+
+            <p>
+                Confidence:
+                <strong>
+                    {{ "%.2f"|format(confidence) }}%
+                </strong>
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+        {% if results %}
+
+        <div class="model-results">
+
+            <h2>Model Performance</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1 Score</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for model_name, metrics in results.items() %}
+
+                    <tr>
+
+                        <td>
+                            {{ model_name }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(metrics.accuracy * 100) }}%
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(metrics.precision * 100) }}%
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(metrics.recall * 100) }}%
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(metrics.f1_score * 100) }}%
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% endif %}
+
+
+        <footer>
+
+            MCA Cybersecurity & Ethical Hacking
+            <br>
+            Fake News Detection Mini Project
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
